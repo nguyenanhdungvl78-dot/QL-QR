@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Tuấn Uyên — Quản lý &amp; Trạm quét QR</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f8fafc 55%, #e2e8f0 100%);
+      color: #0f294a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.10);
+    }
+    .header {
+      background: #0f294a;
+      color: #ffffff;
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .header p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .body {
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .action-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 16px 16px;
+      border: 1.5px solid transparent;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .action-card:active {
+      transform: scale(0.985);
+    }
+    .card-admin {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .card-admin:hover {
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.16);
+    }
+    .card-qr {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .card-qr:hover {
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16);
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+    .card-admin .icon-box { background: #1d4ed8; }
+    .card-qr .icon-box { background: #16a34a; }
+    .card-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .card-desc {
+      font-size: 13px;
+      margin-top: 3px;
+      opacity: 0.85;
+      line-height: 1.35;
+    }
+    .arrow {
+      font-size: 20px;
+      font-weight: 800;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 0 16px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="header">
+      <h1>Tuấn Uyên Smart Edu</h1>
+      <p>Hệ thống quản lý &amp; điểm danh cơ sở dạy thêm</p>
+    </div>
+
+    <div class="body">
+      <a id="linkAdmin" class="action-card card-admin" href="#" rel="noopener">
+        <div class="icon-box">📊</div>
+        <div class="card-text">
+          <div class="card-title">Quản lý</div>
+          <div class="card-desc">Học sinh, lớp học, chấm công, học phí &amp; báo cáo</div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <a id="linkQr" class="action-card card-qr" href="#" rel="noopener">
+        <div class="icon-box">📷</div>
+        <div class="card-text">
+          <div class="card-title">Trạm quét QR</div>
+          <div class="card-desc">Mở camera quét thẻ điểm danh liên tục &amp; đọc tên</div>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+    </div>
+
+    <div class="footer">Cơ sở dạy thêm Tuấn Uyên</div>
+  </div>
+
+  <script>
+    // SỬA LINK TẠI 2 DÒNG DƯỚI NẾU CẦN THAY ĐỔI:
+    const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbzwDx-n4T3HpErszSmb0D8dvlTltVSt2njhjJZkXg8gQISaZxHmAr5itIcL6Gz_wWMXlA/exec';
+    const QR_URL = 'https://marvelous-mermaid-540c06.netlify.app';
+
+    document.getElementById('linkAdmin').href = ADMIN_URL;
+    document.getElementById('linkQr').href = QR_URL;
+  </script>
+</body>
+</html>
